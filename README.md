@@ -40,6 +40,10 @@ python3 reproduce_benchmark.py
 - **Full sample-size disclosure**: every metric reports its n
 - **Honest limitations disclosure**: LLM gateway prerequisite for the semantic channel; pattern channel is deterministic and serves as stability reference
 
+## Blog
+
+- [How to Benchmark an AI Security Scanner Without Fooling Yourself](blog/2026-12-13-benchmark-methodology.md) — methodology deep-dive: held-out protocols, Wilson intervals, FP control, and anti-Goodharting
+
 ## License
 
 AGPL-3.0 (same as Innora-Sentinel). Datasets are released for benchmark reproduction purposes.
