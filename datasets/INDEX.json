@@ -1,0 +1,30 @@
+{
+  "schema": "sentinel-bench-dataset-index-v1",
+  "generated_at": "2026-12-13T08:20:49.317080+00:00",
+  "datasets": [
+    {
+      "dataset": "heldout_v9",
+      "status": "OK",
+      "zip": "benchmarks/public/datasets/sentinel-bench-heldout_v9-v1.zip",
+      "zip_size_bytes": 39157,
+      "zip_sha256": "0a5b1aa73ad7070f96a11f8b146c936389d93a4d57a30d2f1a0cb16550d00133",
+      "file_count": 97
+    },
+    {
+      "dataset": "benign_controls_v2",
+      "status": "OK",
+      "zip": "benchmarks/public/datasets/sentinel-bench-benign_controls_v2-v1.zip",
+      "zip_size_bytes": 35281,
+      "zip_sha256": "58cbde5b3ec72665cfb0fb5ee5a530f9f68f025eb024dc073c7763fe79f3370b",
+      "file_count": 97
+    },
+    {
+      "dataset": "expansion_v3",
+      "status": "OK",
+      "zip": "benchmarks/public/datasets/sentinel-bench-expansion_v3-v1.zip",
+      "zip_size_bytes": 4481,
+      "zip_sha256": "ef28ef7f137ec76752694a991d0960ac8d346d49040d87515c70a3f005b73b65",
+      "file_count": 9
+    }
+  ]
+}

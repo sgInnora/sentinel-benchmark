@@ -1,0 +1,68 @@
+{
+  "schema": "sentinel-public-benchmark-report-v1",
+  "generated_at": "2026-12-13T08:10:45.690321+00:00",
+  "stamp": "20261213T081028Z",
+  "protocol": {
+    "heldout": "HELDOUT_PROTOCOL_V2",
+    "independent_builder": true,
+    "detector_code_visibility": false,
+    "historical_set_intersection": "empty (program-verified)"
+  },
+  "statistics": {
+    "wilson_ci_95": true,
+    "negative_controls": {
+      "fp": 0,
+      "n": 0,
+      "fp_rate": null,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "generalization": {
+      "hits": 0,
+      "n": 0,
+      "recall": null,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": "build_benign_controls_v2",
+      "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/scripts/loop/build_benign_controls_v2.py",
+      "exit_code": 0,
+      "elapsed_s": 0.1,
+      "stdout_tail": "benign_controls_v2: 96 samples（8 类 × 12）\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "eval_negative_controls_v2",
+      "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/scripts/loop/eval_negative_controls_v2.py",
+      "exit_code": 0,
+      "elapsed_s": 7.1,
+      "stdout_tail": "负控 v2: FP=0/96（rate 0.0000，Wilson 95% 上界 0.0385）\nreport: .planning/top1_loop_20261123/cycle_124/negative_controls_v2_result.json\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "build_heldout_v9",
+      "cmd": "(skipped: frozen artifact exists)",
+      "exit_code": 0,
+      "elapsed_s": 0.0,
+      "stdout_tail": "frozen artifact present: /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/tests/fixtures/fp_ground_truth/heldout_v9/ground_truth.json (96 APKs)",
+      "stderr_tail": "",
+      "note": "held-out set stays FROZEN per HELDOUT_PROTOCOL_V2 (set stability); regeneration would violate protocol"
+    },
+    {
+      "step": "eval_expansion_v3",
+      "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/scripts/loop/eval_expansion_v3.py",
+      "exit_code": 0,
+      "elapsed_s": 9.8,
+      "stdout_tail": "{\"samples\": 8, \"hits\": 7, \"expected_total\": 8, \"generalization_recall\": 0.875}\nwritten: /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/.planning/top1_loop_20261123/benchmark/detection_quality/expansion_v3_20261213_161044.json\n",
+      "stderr_tail": ""
+    }
+  ],
+  "all_pass": true
+}

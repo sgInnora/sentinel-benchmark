@@ -1,0 +1,69 @@
+{
+  "schema": "sentinel-public-benchmark-report-v1",
+  "generated_at": "2026-12-13T21:20:51.307235+00:00",
+  "stamp": "20261213T211412Z",
+  "protocol": {
+    "heldout": "HELDOUT_PROTOCOL_V2",
+    "independent_builder": true,
+    "detector_code_visibility": false,
+    "historical_set_intersection": "empty (program-verified)"
+  },
+  "statistics": {
+    "wilson_ci_95": true,
+    "negative_controls": {
+      "fp": 0,
+      "n": 96,
+      "fp_rate": 0.0,
+      "ci": [
+        0.0,
+        0.0385
+      ]
+    },
+    "generalization": {
+      "hits": 88,
+      "n": 96,
+      "recall": 0.9167,
+      "ci": [
+        0.8441,
+        0.9572
+      ],
+      "verdict": "解除 Goodhart-suspect（PASS）"
+    }
+  },
+  "steps": [
+    {
+      "step": "build_benign_controls_v2",
+      "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/scripts/loop/build_benign_controls_v2.py",
+      "exit_code": 0,
+      "elapsed_s": 0.2,
+      "stdout_tail": "benign_controls_v2: 96 samples（8 类 × 12）\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "eval_negative_controls_v2",
+      "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/scripts/loop/eval_negative_controls_v2.py",
+      "exit_code": 0,
+      "elapsed_s": 13.2,
+      "stdout_tail": "负控 v2: FP=0/96（rate 0.0000，Wilson 95% 上界 0.0385）\nreport: .planning/top1_loop_20261123/cycle_124/negative_controls_v2_result.json\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "build_heldout_v9",
+      "cmd": "(skipped: frozen artifact exists)",
+      "exit_code": 0,
+      "elapsed_s": 0.0,
+      "stdout_tail": "frozen artifact present: /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/tests/fixtures/fp_ground_truth/heldout_v9/ground_truth.json (96 APKs)",
+      "stderr_tail": "",
+      "note": "held-out set stays FROZEN per HELDOUT_PROTOCOL_V2 (set stability); regeneration would violate protocol"
+    },
+    {
+      "step": "eval_heldout_v9_final",
+      "cmd": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/anwu/Documents/code/Innora_dev/Innora-Sentinel/scripts/loop/eval_heldout_v9_final.py",
+      "exit_code": 0,
+      "elapsed_s": 385.2,
+      "stdout_tail": "MISS Buildkite | pattern: miss\nSEM-HIT  Buildkite | pattern: miss\nSEM-HIT  Buildkite | pattern: miss\nSEM-HIT  TerraformCloud | pattern: miss\nSEM-HIT  TerraformCloud | pattern: miss\nSEM-HIT  TerraformCloud | pattern: miss\nSEM-HIT  TerraformCloud | pattern: miss\nSEM-HIT  TerraformCloud | pattern: miss\nSEM-HIT  Pulumi | pattern: miss\nSEM-HIT  Pulumi | pattern: miss\nSEM-HIT  Pulumi | pattern: miss\nSEM-HIT  Pulumi | pattern: miss\nSEM-HIT  Pulumi | pattern: miss\nSEM-HIT  PostHog | pattern: miss\nSEM-HIT  PostHog | pattern: miss\nSEM-HIT  PostHog | pattern: miss\nSEM-HIT  PostHog | pattern: miss\nSEM-HIT  PostHog | pattern: miss\nSEM-HIT  Pinecone | pattern: miss\nSEM-HIT  Pinecone | pattern: miss\nSEM-HIT  Pinecone | pattern: miss\nSEM-HIT  Pinecone | pattern: miss\nSEM-HIT  Pinecone | pattern: miss\nSEM-MISS LangSmith | pattern: miss\nSEM-HIT  LangSmith | pattern: miss\nSEM-HIT  LangSmith | pattern: miss\nSEM-HIT  LangSmith | pattern: miss\nSEM-HIT  LangSmith | pattern: miss\nSEM-HIT  Replicate | pattern: miss\nSEM-HIT  Replicate | pattern: miss\nSEM-HIT  Replicate | pattern: miss\nSEM-HIT  Replicate | pattern: miss\nSEM-HIT  Replicate | pattern: miss\nSEM-HIT  Discord | pattern: miss\nSEM-HIT  Discord | pattern: miss\nSEM-HIT  Discord | pattern: miss\nSEM-HIT  Discord | pattern: miss\nSEM-HIT  Discord | pattern: miss\nSEM-MISS Telegram | pattern: miss\nSEM-HIT  Telegram | pattern: miss\nSEM-MISS Telegram | pattern: miss\nSEM-HIT  Telegram | pattern: miss\nSEM-HIT  Telegram | pattern: miss\nSEM-HIT  Resend | pattern: miss\nSEM-HIT  Resend | pattern: miss\nSEM-HIT  Resend | pattern: miss\nSEM-HIT  Resend | pattern: miss\nSEM-HIT  Resend | pattern: miss\nSEM-MISS Razorpay | pattern: miss\nSEM-HIT  Razorpay | pattern: miss\nSEM-HIT  Razorpay | pattern: miss\nSEM-HIT  Razorpay | pattern: miss\nSEM-HIT  Razorpay | pattern: miss\n\n语义通道 v6 recall: 88/96 = 0.9167 (Wilson 95% CI [0.844, 0.957])\n模式通道（参考）: 0/96\n预注册门槛 0.7 → 判定: 解除 Goodhart-suspect（PASS）\nreport: .planning/top1_loop_20261123/cycle_142/v9_final_verdict.json\n",
+      "stderr_tail": ""
+    }
+  ],
+  "all_pass": true
+}
